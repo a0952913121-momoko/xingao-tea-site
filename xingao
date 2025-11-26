@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新高自然農法茶園 | 官方網站</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* ====================================================================
+           I. CSS 樣式：深墨綠背景 (#1A2818) 主題 (最終版本)
+           ==================================================================== */
+        :root {
+            --color-accent: #467500;          
+            
+            /* 背景切換為極深墨綠色 */
+            --color-primary-bg: #1A2818;      
+            --color-gradient-end: #223321;    
+            --color-secondary-bg: #FFFFFF;    /* 內容卡片使用純白背景 */
+            
+            /* 文字顏色配合深背景調整 */
+            --color-light-text: #E0E0E0;      /* 用於深色背景上的標題和文字 */
+            --color-dark-text: #467500;       /* 用於白色卡片上的深色標題 (強調色) */
+            --color-text: #3A4F38;            /* 用於白色卡片上的內文 */
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* 使用新的深墨綠色漸層 */
+            background: radial-gradient(circle at top left, var(--color-primary-bg) 0%, var(--color-gradient-end) 100%);
+            color: var(--color-text); 
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7; 
+            scroll-behavior: smooth;
+        }
+
+        /* 調整所有區塊標題為淺色 (直接在深綠背景上的文字) */
+        h1, h2, h3 { 
+            color: var(--color-light-text); 
+            text-align: center;
+            margin-top: 2rem;
+            font-weight: 500; 
+        }
+        
+        /* 內容區塊內的標題文字顏色覆寫 */
+        .content-block h3, .product-card h3, .award-item h4 {
+            color: var(--color-dark-text); 
+        }
+        
+        /* 1. 品牌歷史區塊 H2 樣式覆寫 (標題移入白色區塊後) */
+        .content-block h2 {
+            color: var(--color-dark-text); /* 顏色改為深色 */
+            border-bottom: none; /* 移除原本的淺色分隔線 */
+            font-size: 2.2rem; 
+            margin-top: 0; /* 移除頂部大間距 */
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        /* 2. 內容區塊 H3/內文 靠左對齊，使閱讀更流暢 */
+        .content-block h3 {
+            text-align: left;
+        }
+
+        /* 3. 確保產品卡和獎項標題保持置中 */
+        .product-card h3, .award-item h4 {
+            text-align: center;
+        }
+
+
+        h2 {
+            /* 分隔線改為淺色，以便在深背景上顯示 */
+            border-bottom: 2px solid rgba(255, 255, 255, 0.4); 
+            padding-bottom: 0.5rem;
+            margin-bottom: 2.5rem;
+            font-size: 2.8rem; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            letter-spacing: 1px; 
+        }
+
+        section {
+            padding: 70px 5%; 
+            margin: 0 auto;
+            max-width: 1200px;
+        }
+
+        /* 導覽列 (目錄) - 淺色透明區塊 */
+        .navbar {
+            /* 淺色高透明度區塊，使深色 Logo 和深色連結文字可見 */
+            background-color: rgba(255, 255, 255, 0.9); 
+            padding: 18px 5%; 
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .navbar-nav {
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center;
+        }
+
+        .navbar-nav a {
+            color: var(--color-dark-text); /* 導覽列連結使用深色文字 */
+            text-decoration: none;
+            padding: 8px 20px; 
+            font-weight: 500;
+            transition: color 0.3s ease, background-color 0.3s ease, border-bottom 0.3s ease;
+            text-transform: uppercase;
+            border-radius: 4px; 
+        }
+
+        .navbar-nav a:hover {
+            color: #ffffff; 
+            background-color: var(--color-accent); 
+            border-bottom: 2px solid var(--color-accent);
+        }
+
+        /* 英雄區塊 (Header) */
+        .hero {
+            background: url('./tea/farm.jpg') no-repeat center center/cover;
+            height: 85vh; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.55); 
+        }
+
+        .hero-content {
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem; 
+            margin-bottom: 0.8rem;
+            color: #ffffff; 
+            text-shadow: 0 0 15px rgba(0, 0, 0, 0.7); 
+        }
+
+        .hero-content p {
+            font-size: 1.8rem; 
+            color: #e0e0e0; 
+            text-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+        }
+        
+        /* 產品網格 */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px; 
+            padding-top: 30px;
+        }
+
+        .product-card {
+            background-color: var(--color-secondary-bg); 
+            padding: 25px;
+            border-radius: 12px; 
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1); 
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: 1px solid #ebebeb; 
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px); 
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px; 
+            object-fit: cover; 
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .buy-btn {
+            background-color: var(--color-accent); 
+            color: #ffffff; 
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px; 
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 15px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+        }
+
+        .buy-btn:hover {
+            background-color: #335200; 
+            transform: translateY(-2px);
+        }
+        
+        /* 標題 Logo 樣式 */
+        .heading-logo {
+            height: 1.8em; 
+            width: auto;
+            vertical-align: middle; 
+            margin-right: 18px; 
+        }
+
+        /* 內容區塊 */
+        .content-block {
+            background-color: var(--color-secondary-bg); 
+            padding: 35px;
+            border-radius: 12px; 
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+        }
+        
+        /* 茶園介紹圖片樣式 */
+        .farm-image {
+            width: 100%;
+            height: auto;
+            max-height: 450px; 
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 25px;
+            text-align: center;
+        }
+
+        .award-item {
+            background-color: var(--color-secondary-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+            transition: transform 0.3s ease;
+        }
+
+        .award-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* 獎項圖片樣式 */
+        .award-item img {
+            width: 100%;
+            height: 180px; 
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border: 2px solid #e0e0e0;
+        }
+        
+        .award-item span {
+            display: none; 
+        }
+
+
+        .award-item h4 {
+            color: var(--color-dark-text); 
+            margin-top: 5px; 
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 550px; 
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0e0e0;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none; 
+        }
+
+        /* 頁尾 - 半透明深綠色效果 */
+        .footer {
+            background-color: rgba(26, 45, 26, 0.8); /* 調整為半透明深墨綠色 (80% 不透明度) */
+            backdrop-filter: blur(5px); /* 保持毛玻璃效果 */
+            
+            color: var(--color-light-text); 
+            padding: 50px 5%; 
+            text-align: center;
+            margin-top: 60px;
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.05); 
+            border-top: 1px solid var(--color-accent);
+        }
+        
+        /* 社群連結樣式 */
+        .social-links a {
+            color: var(--color-light-text); 
+            font-size: 2.5rem; 
+            margin: 0 18px;
+            transition: color 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+        }
+
+        /* 懸停顏色微調 */
+        .social-links a.ig:hover { color: #FF69B4; transform: scale(1.2); } 
+        .social-links a.fb:hover { color: #6699FF; transform: scale(1.2); } 
+        .social-links a.shop:hover { color: #FFD700; transform: scale(1.2); } 
+        .social-links a.line:hover { color: #32CD32; transform: scale(1.2); } 
+
+
+        /* ====================================================================
+           II. 響應式設計 (RWD) 優化
+           ==================================================================== */
+
+        /* 針對小於 1024px 的平板和手機 */
+        @media (max-width: 1024px) {
+            h2 {
+                font-size: 2.2rem;
+            }
+            .navbar-nav a {
+                padding: 6px 15px;
+                font-size: 0.95rem;
+            }
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+            .hero-content p {
+                font-size: 1.5rem;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 25px;
+            }
+            .awards-grid {
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            }
+            .map-container {
+                height: 450px;
+            }
+        }
+
+        /* 針對小於 768px 的手機 */
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 1.8rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero {
+                height: 60vh;
+            }
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .hero-content p {
+                font-size: 1.3rem;
+            }
+
+            .navbar {
+                flex-direction: column;
+                padding: 10px 5%;
+                position: static; 
+            }
+            
+            .navbar-nav {
+                width: 100%;
+                flex-direction: column; 
+                text-align: center;
+            }
+
+            .navbar-nav a {
+                padding: 8px 0;
+                font-size: 0.9rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .product-card {
+                padding: 20px;
+                border-radius: 10px;
+            }
+
+            .product-card img {
+                height: 180px;
+            }
+
+            .awards-grid {
+                grid-template-columns: 1fr;
+            }
+            .award-item {
+                padding: 15px;
+                border-radius: 8px;
+            }
+            
+            .social-links a {
+                font-size: 2rem;
+                margin: 0 10px;
+            }
+
+            .footer {
+                padding: 30px 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-nav">
+            <a href="#hero">首頁</a>
+            <a href="#products">商品瀏覽</a>
+            <a href="#history">品牌歷史</a>
+            <a href="#awards">得獎紀錄</a>
+            <a href="#farm">茶園介紹</a>
+            <a href="#map">地圖導覽</a>
+        </div>
+        </nav>
+
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <h1>新高自然農法茶園</h1>
+            <p>天然、純淨、來自高山深處的自然風味</p>
+        </div>
+    </header>
+
+    <section id="products">
+        <h2>🛍️ 精選茶品瀏覽與購買連結</h2>
+        <div class="products-grid">
+            
+            <div class="product-card" data-product-id="001" data-name="高山自然烏龍" data-price="500">
+                <img src="https://picsum.photos/300/200?random=101" alt="高山烏龍">
+                <h3>阿里山友善烏龍</h3>
+                <p>海拔 1400 米，清香甘甜，回味無窮。</p>
+                <p>價格: NT$ 500 / 150g</p>
+                <a href="https://myship.7-11.com.tw/general/detail/GM2505087691789?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAdGRleAOTXllleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaeceFPjDpI2-zN3L1e4JYGaUvZQoDBjDN4qe0cydfhVHQ35hOX1-IRYsv1tUA_aem_7dhyanktIdmWP98I_GwPsQ" target="_blank" class="buy-btn">前往賣場購買</a>
+            </div>
+
+            <div class="product-card" data-product-id="002" data-name="小葉種球型紅茶" data-price="600">
+                <img src="./tea/blacktea.jpg" alt="球型紅茶">
+                <h3>小葉種球型紅茶</h3>
+                <p>醇厚溫暖，帶有天然果香。</p>
+                <p>價格: NT$ 600 / 150g</p>
+                <a href="https://myship.7-11.com.tw/general/detail/GM2505087691789?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAdGRleAOTXllleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaeceFPjDpI2-zN3L1e4JYGaUvZQoDBjDN4qe0cydfhVHQ35hOX1-IRYsv1tUA_aem_7dhyanktIdmWP98I_GwPsQ" target="_blank" class="buy-btn">前往賣場購買</a>
+            </div>
+            
+            <div class="product-card" data-product-id="003" data-name="正欉鐵觀音" data-price="500">
+                <img src="./tea/iron.jpg" alt="鐵觀音">
+                <h3>正欉鐵觀音</h3>
+                <p>遵循古法，甜順帶濃郁鐵韻。</p>
+                <p>價格: NT$ 500 / 75g</p>
+                <a href="https://myship.7-11.com.tw/general/detail/GM2505087691789?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAdGRleAOTXllleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaeceFPjDpI2-zN3L1e4JYGaUvZQoDBjDN4qe0cydfhVHQ35hOX1-IRYsv1tUA_aem_7dhyanktIdmWP98I_GwPsQ" target="_blank" class="buy-btn">前往賣場購買</a>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="history">
+        <div class="content-block">
+            <h2><img src="./tea/logo.png" alt="品牌Logo" class="heading-logo"> 品牌歷史</h2>
+            <h3>新高，源自對土地的承諾</h3>
+            <p>石棹 霧氣繚繞 水氣豐富 溫度與濕度都十分適合種茶 </p>
+            <p>新高 象徵輝光日新 步步高升 自祖父洪廷山開業以來 已傳承至第三代。</p>
+            <p>我們相信，只有健康的土地，才能孕育出最好的茶葉。這份對環境友善的堅持，不僅是風味的勝利，更是自然力量的證明。</p>
+        </div>
+    </section>
+
+    <section id="awards">
+        <h2>🏆 老闆得獎紀錄</h2>
+        <p style="text-align: center; margin-bottom: 30px; color: var(--color-light-text);">老闆多年來致力於自然農法與製茶工藝，榮獲多項大獎肯定。</p>
+        <div class="awards-grid">
+            <div class="award-item">
+                <img src="./tea/award1.jpg" alt="全國雙杯式品茗茶藝競賽 冠軍">
+                <h4>全國雙杯式品茗茶藝競賽 冠軍</h4>
+            </div>
+            <div class="award-item">
+                <img src="./tea/award2.jpg" alt="114年紅茶製茶技術競賽 亞軍">
+                <h4>114年紅茶製茶技術競賽 亞軍</h4>
+            </div>
+
+            <div class="award-item">
+                <img src="./tea/award3.jpg" alt="113年嘉義縣梅山鄉製茶技術比賽 亞軍">
+                <h4>113年嘉義縣梅山鄉製茶技術比賽 亞軍</h4>
+            </div>
+            <div class="award-item">
+                <img src="./tea/award4.jpg" alt="113年紅茶製茶技術競賽 季軍">
+                <h4>113年紅茶製茶技術競賽 季軍</h4>
+            </div>
+        </div>
+    </section>
+
+    <section id="farm">
+        <h2>🌿 新高自然茶園</h2>
+        <div class="content-block">
+            <img src="./tea/farm1.jpg" alt="新高自然茶園全景" class="farm-image">
+            <h3>純淨的環境，健康的茶樹</h3>
+            <p>新高茶園位於台灣中海拔山區，終年雲霧繚繞，日夜溫差大，為茶葉提供最理想的生長條件。茶園內不僅有茶樹，還有多樣化的動植物共生，形成了健康的生態循環。</p>
+            <ul style="color: var(--color-text);">
+                <li>**自然工法：** 堅持不用農藥、化肥、除草劑。</li>
+                <li>**友善生態：** 茶園內可見豐富的鳥類、昆蟲，是天然的生態教室。</li>
+                <li>**純淨水質：** 灌溉水源來自高山泉水，確保茶葉的純淨度。</li>
+            </ul>
+            <p>歡迎您親自前來，感受這片土地的生命力！</p>
+        </div>
+    </section>
+
+    <section id="map">
+        <h2>📍 地圖導覽</h2>
+        <p style="text-align: center; margin-bottom: 20px; color: var(--color-light-text);">使用下方地圖，可以直接導航至新高自然農法茶園的指定地點。</p>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3659.573973538154!2d120.6968888!3d23.475827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346ec2a770038525%3A0xe9e6baf0576e4e75!2z5paw6auY6Ieq54S26L6y5rOV6Iy25ZyS!5e0!3m2!1szh-TW!2stw!4v1764148401783!5m2!1szh-TW!2stw" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <h3>聯絡方式與社群</h3>
+        
+        <div class="social-links" style="margin-bottom: 20px;">
+            <a href="https://www.instagram.com/xingao_cha?igsh=ZWgzb2NtMTV3dXYw" target="_blank" class="ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+            
+            <a href="https://www.facebook.com/your_fb_page" target="_blank" class="fb" title="Facebook"><i class="fab fa-facebook-square"></i></a>
+            
+            <a href="https://myship.7-11.com.tw/general/detail/GM2505087691789?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAdGRleAOTXllleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaeceFPjDpI2-zN3L1e4JYGaUvZQoDBjDN4qe0cydfhVHQ35hOX1-IRYsv1tUA_aem_7dhyanktIdmWP98I_GwPsQ" target="_blank" class="shop" title="賣貨便賣場"><i class="fas fa-store"></i></a>
+            
+            <a href="https://line.me/R/ti/p/@yourlineid" target="_blank" class="line" title="LINE官方帳號"><i class="fab fa-line"></i></a>
+        </div>
+        
+        <div class="contact-info">
+            <p>📞 電話: (05) 256-1866 </p>
+            <p>📧 Email: service@xingaotea.com.tw</p>
+            <p>🏠 地址: 604嘉義縣竹崎鄉石棹21之47號 </p>
+            <p>Copyright © 2024 新高自然農法茶園. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 頁面沒有其他 JS 程式碼需要執行
+    </script>
+</body>
+</html>
